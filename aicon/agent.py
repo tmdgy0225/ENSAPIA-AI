@@ -21,10 +21,12 @@ def make_investigator(mode: str | None = None):
     return ClaudeInvestigator() if mode == "claude" else OfflineInvestigator()
 
 
-def process(inquiry_id: str, investigator=None, store: Store | None = None) -> AgentResult:
+def process(inquiry_id: str, investigator=None, store: Store | None = None,
+            inquiry: dict | None = None) -> AgentResult:
+    """inquiry 를 넘기면 저장된 문의 대신 그 문의를 처리한다(화면에서 직접 입력한 문의)."""
     store = store or load_store()
     investigator = investigator or make_investigator()
-    inquiry = store.inquiry(inquiry_id)
+    inquiry = inquiry or store.inquiry(inquiry_id)
     trace: list[TraceStep] = []
     t0 = time.perf_counter()
 
