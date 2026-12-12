@@ -133,8 +133,8 @@ def evaluate(store: Store, user_id: str, item_id: str, claimed_purchase_count: i
     if granted_ok and not removals and inventory < granted_ok:  # (2) 소실 기록 없이 보유만 사라짐
         hit("R7", f"지급 {granted_ok}건인데 소실 기록 없이 보유 수량이 {inventory}개",
             Evidence(log="inventory", id=None, field="quantity", value=str(inventory)))
-    if claimed_purchase_count and claimed_purchase_count > len(success_pays):  # (3) 주장 횟수 > 로그
-        hit("R7", f"문의에서 {claimed_purchase_count}번 결제했다고 했지만 성공 결제 로그는 {len(success_pays)}건",
+    if claimed_purchase_count and claimed_purchase_count > len(pays):  # (3) 주장 횟수 > 결제 로그(실패 포함)
+        hit("R7", f"문의에서 {claimed_purchase_count}번 결제했다고 했지만 결제 로그는 {len(pays)}건",
             Evidence(log="inquiry", id=None, field="claimed_purchase_count", value=str(claimed_purchase_count)))
     if not pays and not grants and not events:  # (4) 확인할 로그 없음
         hit("R7", "이 아이템에 대한 결제·지급·소실 로그가 없음",

@@ -210,7 +210,7 @@ def build() -> Builder:
     b.remove(u, "IT-109", d(12, 9, 3, 0), "trade", "user")
     b.ask("Q21", u, "IT-109", "한복 세트가 다른 사람한테 넘어가 있어요. 거래한 적 없어요.",
           "추가확인", ["R4", "R7"], "유저 거래 + 이상 접속")
-    u = b.user("U022"); b.buy(u, "IT-105", d(12, 10, 15), status="failed")
+    u = b.user("U022"); b.buy(u, "IT-105", d(12, 10, 15), status="failed", grant=None)
     b.inventory[(u, "IT-105")] = 0
     b.ask("Q22", u, "IT-105", "결제 실패라고 떴는데 돈은 빠져나갔고 아이템도 없어요.",
           "추가확인", ["R3", "R7"], "충돌 샘플 4: 결제 실패 + 지급 성공 기록")
