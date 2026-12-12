@@ -123,9 +123,13 @@ def page_inbox() -> None:
                      "문의": q["text"][:38] + ("…" if len(q["text"]) > 38 else ""),
                      "에이전트 판정": verdict_badge(r.verdict) if r else "-",
                      "상태": dcs["action"] if dcs else ("검토 대기" if r else "미처리")})
-    left, right = st.columns([5, 7], gap="large")
+    left, right = st.columns([6, 6], gap="large")
     with left:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, height=380, width="stretch")
+        cc = st.column_config
+        st.dataframe(pd.DataFrame(rows), hide_index=True, height=380, width="stretch", column_config={
+            "ID": cc.TextColumn(width=55), "유저": cc.TextColumn(width=65),
+            "아이템": cc.TextColumn(width=250), "문의": cc.TextColumn(width=300),
+            "에이전트 판정": cc.TextColumn(width=110), "상태": cc.TextColumn(width=90)})
         labels = [f"{q['inquiry_id']} · {q['text'][:30]}" for q in inquiries]
         if "pending_select" in ss:  # 방금 직접 입력한 문의를 선택
             pid = ss.pop("pending_select")
