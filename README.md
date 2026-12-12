@@ -64,6 +64,10 @@ CS 운영자가 "아이템이 사라졌다", "결제했는데 못 받았다"는 
 
 ## 기술 스택
 
+문의 1건이 접수되어 운영자 승인까지 가는 동안 각 단계에서 쓰는 기술입니다.
+
+![기술 스택 흐름](docs/images/tech_flow.png)
+
 | 구분 | 기술 | 버전 | 용도 |
 |---|---|---|---|
 | 언어 | Python | 3.13 | 전체 구현 |
@@ -177,7 +181,9 @@ aicon/
   evaluate.py             평가셋 실행
   config.py               정책 상수·실행 설정
 docs/policy.md            보상 정책 (RAG 검색 대상)
+docs/images/              README 이미지 (기술 스택 흐름도, 아이콘)
 scripts/generate_data.py  가상 운영 데이터·테스트셋 생성
+scripts/draw_tech_flow.py 기술 스택 흐름도 이미지 생성 (pillow, svgpathtools)
 data/                     생성된 가상 데이터 (logs, inquiries, past_cases)
 results/                  평가 결과 (회차별)
 ```
