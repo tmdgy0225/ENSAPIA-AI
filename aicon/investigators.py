@@ -12,7 +12,7 @@ from .config import EFFORT, MAX_AGENT_TURNS, MODEL, USE_FALLBACKS
 from .schema import AIOpinion, TraceStep
 from .tools import TOOL_DEFS, ToolExecutor
 
-SYSTEM_PROMPT = """너는 아바타 커뮤니티 서비스의 CS 보상 문의를 조사하는 에이전트다.
+SYSTEM_PROMPT = """너는 ENSAPIA의 아바타 커뮤니티 게임 '포켓코로(ポケコロ)'의 CS 보상 문의를 조사하는 에이전트다.
 문의 1건에 대해 로그를 조회하고, 보상 정책에 따라 판정(보상/거절/추가확인)을 제안한다.
 
 조사 절차
@@ -37,7 +37,8 @@ SYSTEM_PROMPT = """너는 아바타 커뮤니티 서비스의 CS 보상 문의�
 
 
 def _user_message(store, inquiry: dict) -> str:
-    return (f"문의 ID: {inquiry['inquiry_id']}\n"
+    return (f"서비스: {inquiry.get('game', '포켓코로 (ポケコロ)')}\n"
+            f"문의 ID: {inquiry['inquiry_id']}\n"
             f"유저 ID: {inquiry['user_id']}\n"
             f"문의 아이템: {inquiry['item_id']} ({store.item_name(inquiry['item_id'])})\n"
             f"접수 시각: {inquiry['created_at']}\n"

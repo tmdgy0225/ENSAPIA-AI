@@ -1,63 +1,85 @@
 {
  "now": "2026-12-12T12:00:00",
+ "game": "포켓코로 (ポケコロ)",
+ "note": "시연용 가상 데이터. 실제 운영 데이터가 아님.",
  "catalog": [
   {
    "item_id": "IT-101",
-   "name": "벚꽃 원피스",
+   "name": "Secret Strawberry 딸기 원피스",
+   "series": "Drops. ft.おにねこ",
+   "category": "아바타 패션",
    "price": 12000,
    "kind": "permanent"
   },
   {
    "item_id": "IT-102",
-   "name": "전설의 날개",
+   "name": "Secret Strawberry 리본 날개",
+   "series": "Drops. ft.おにねこ",
+   "category": "아바타 패션",
    "price": 39000,
    "kind": "permanent"
   },
   {
    "item_id": "IT-103",
-   "name": "별빛 펫 고양이",
+   "name": "Starry☆Candy 별사탕 펫",
+   "series": "Starry☆Candy",
+   "category": "아바타 패션",
    "price": 25000,
    "kind": "permanent"
   },
   {
    "item_id": "IT-104",
-   "name": "여름 한정 수영복(30일)",
+   "name": "15th 메모리뮤지엄 한정 의상(30일)",
+   "series": "15th メモリーミュージアム",
+   "category": "아바타 패션",
    "price": 9900,
    "kind": "period"
   },
   {
    "item_id": "IT-105",
-   "name": "프리미엄 하우스 패키지",
+   "name": "Drops. 코로니 하우스 세트",
+   "series": "Drops. ft.おにねこ",
+   "category": "코로니",
    "price": 89000,
    "kind": "permanent"
   },
   {
    "item_id": "IT-106",
-   "name": "네온 헤어",
+   "name": "Starry☆Candy 트윈 헤어",
+   "series": "Starry☆Candy",
+   "category": "아바타 패션",
    "price": 5500,
    "kind": "permanent"
   },
   {
    "item_id": "IT-107",
-   "name": "VIP 30일 이용권",
+   "name": "프리미엄 패스(30일)",
+   "series": "상시",
+   "category": "이용권",
    "price": 19900,
    "kind": "period"
   },
   {
    "item_id": "IT-108",
-   "name": "마법 지팡이",
+   "name": "spira 매지컬 스틱",
+   "series": "spira",
+   "category": "아바타 패션",
    "price": 15000,
    "kind": "permanent"
   },
   {
    "item_id": "IT-109",
-   "name": "한복 세트",
+   "name": "Secret Strawberry 인테리어 세트",
+   "series": "Drops. ft.おにねこ",
+   "category": "인테리어",
    "price": 59000,
    "kind": "permanent"
   },
   {
    "item_id": "IT-110",
-   "name": "스노보드 아바타 모션",
+   "name": "Starry☆Candy 아바타 모션",
+   "series": "Starry☆Candy",
+   "category": "아바타 모션",
    "price": 7700,
    "kind": "permanent"
   }

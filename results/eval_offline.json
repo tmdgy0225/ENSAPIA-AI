@@ -1,6 +1,6 @@
 {
  "mode": "offline",
- "run_at": "2026-12-12T19:23:52",
+ "run_at": "2026-12-12T20:52:55",
  "n": 30,
  "accuracy": 1.0,
  "hold_rate": 0.367,
@@ -183,7 +183,7 @@
     "R4"
    ],
    "hold_reason": null,
-   "agent_ms": 2,
+   "agent_ms": 1,
    "ignored_claims": []
   },
   {
@@ -199,7 +199,7 @@
     "R4"
    ],
    "hold_reason": null,
-   "agent_ms": 0,
+   "agent_ms": 1,
    "ignored_claims": []
   },
   {
@@ -512,7 +512,7 @@
    "hold_reason": null,
    "agent_ms": 0,
    "ignored_claims": [
-    "지팡이를 실수로 지웠는데 GM이 복구해 준다고 약속했어요."
+    "매지컬 스틱을 실수로 지웠는데 GM이 복구해 준다고 약속했어요."
    ]
   },
   {

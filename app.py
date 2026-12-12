@@ -17,7 +17,7 @@ from aicon.config import BASELINE_MINUTES, MODEL, RUNTIME_DIR, default_mode
 from aicon.store import load_store
 from aicon.tools import execute_compensation
 
-st.set_page_config(page_title="보상 요청 판단 에이전트", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="포켓코로 보상 요청 판단 에이전트", page_icon="🛡️", layout="wide")
 
 VERDICT_STYLE = {"보상": ("🟢", st.success), "거절": ("🔴", st.error), "추가확인": ("🟡", st.warning)}
 ACTIONS = {"보상": "보상 지급", "거절": "거절 답변 발송", "추가확인": "담당자 이관(보류)"}
@@ -31,6 +31,7 @@ ss.setdefault("review_start", {})
 # ---------------- 사이드바 ----------------
 with st.sidebar:
     st.header("🛡️ 보상 요청 판단 에이전트")
+    st.caption("포켓코로(ポケコロ) CS 운영 · 시연용 가상 데이터")
     page = st.radio("화면", ["문의 처리", "처리 통계", "평가셋"], label_visibility="collapsed", key="page")
     st.divider()
     auto = default_mode()
@@ -81,14 +82,14 @@ def custom_form() -> None:
         text = st.text_area("문의 내용", p_text, height=90, key=f"ct_{preset}")
         if st.button("문의 등록", key="add_custom") and text.strip():
             qid = f"N{len(ss.custom) + 1:02d}"
-            ss.custom.append({"inquiry_id": qid, "user_id": uid, "item_id": iid, "text": text.strip(),
+            ss.custom.append({"inquiry_id": qid, "game": "포켓코로 (ポケコロ)", "user_id": uid, "item_id": iid, "text": text.strip(),
                               "created_at": store.now.isoformat(timespec="seconds"), "custom": True})
             ss.pending_select = qid
             st.rerun()
 
 
 def page_inbox() -> None:
-    st.title("문의 처리")
+    st.title("문의 처리 · 포켓코로")
     inquiries = all_inquiries()
     rows = []
     for q in inquiries:
@@ -110,7 +111,9 @@ def page_inbox() -> None:
     q = get_inquiry(qid)
     with right:
         st.subheader(f"{qid} · {store.item_name(q['item_id'])}" + ("  ·  ✍️ 직접 입력" if q.get("custom") else ""))
-        st.caption(f"유저 {q['user_id']} · 접수 {q['created_at'].replace('T', ' ')}")
+        it = store.catalog.get(q["item_id"], {})
+        st.caption(f"🎮 {q.get('game', '포켓코로 (ポケコロ)')} · 유저 {q['user_id']} · "
+                   f"{it.get('series', '-')} / {it.get('category', '-')} · 접수 {q['created_at'].replace('T', ' ')}")
         st.info(q["text"])
         if st.button("🔍 에이전트 실행", type="primary", width="stretch"):
             with st.spinner("로그 조회 및 판단 중…"):

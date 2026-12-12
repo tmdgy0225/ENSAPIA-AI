@@ -19,7 +19,7 @@ SYSTEM_ERROR_CODES = {"MAINT_ROLLBACK", "SERVER_ERROR", "DB_SYNC_FAIL"}  # R2
 BASELINE_MINUTES = 10               # 사람이 직접 처리할 때 건당 추정 시간
 
 # ---- 실행 설정 ----
-MODEL = os.getenv("AICON_MODEL", "claude-opus-5-5")
+MODEL = os.getenv("AICON_MODEL", "claude-sonnet-5-5")
 EFFORT = os.getenv("AICON_EFFORT", "medium")
 MAX_AGENT_TURNS = int(os.getenv("AICON_MAX_TURNS", "8"))
 # 서버 측 거부(refusal) 대체 모델 사용 여부. 주최 측 프록시가 베타 기능을 막으면 0으로 끈다.
