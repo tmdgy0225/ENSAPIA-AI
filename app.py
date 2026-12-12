@@ -5,11 +5,34 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+
+def _load_secrets() -> bool:
+    """배포 환경(Streamlit Community Cloud)의 Secrets 값을 환경 변수로 옮긴다. 배포 환경이면 True."""
+    try:
+        found = False
+        for k in ("ANTHROPIC_API_KEY", "AICON_MODEL", "AICON_ALLOW_EVAL", "AICON_MAX_CLAUDE_RUNS"):
+            if k in st.secrets:
+                found = True
+                os.environ.setdefault(k, str(st.secrets[k]))
+        return found
+    except Exception:  # 로컬처럼 secrets 파일이 없으면 무시
+        return False
+
+
+DEPLOYED = _load_secrets()
+# 공개 링크에서 크레딧 남용을 막는 장치: 배포 환경에서는 평가 실행 버튼을 기본으로 막고, 세션당 Claude 실행 횟수를 제한한다.
+ALLOW_EVAL = os.getenv("AICON_ALLOW_EVAL", "0" if DEPLOYED else "1") == "1"
+MAX_CLAUDE_RUNS = int(os.getenv("AICON_MAX_CLAUDE_RUNS", "15" if DEPLOYED else "1000"))
+RESULTS_DIR = Path(__file__).resolve().parent / "results"
+SAVED_RESULTS = {"claude": "eval_claude_sonnet55_v4_pokecolo.json", "offline": "eval_offline.json"}
 
 from aicon import evaluate
 from aicon.agent import make_investigator, process
@@ -27,6 +50,7 @@ ss = st.session_state
 ss.setdefault("results", {})     # inquiry_id -> AgentResult
 ss.setdefault("decisions", {})   # inquiry_id -> dict
 ss.setdefault("review_start", {})
+ss.setdefault("claude_runs", 0)
 
 # ---------------- 사이드바 ----------------
 with st.sidebar:
@@ -115,7 +139,12 @@ def page_inbox() -> None:
         st.caption(f"🎮 {q.get('game', '포켓코로 (ポケコロ)')} · 유저 {q['user_id']} · "
                    f"{it.get('series', '-')} / {it.get('category', '-')} · 접수 {q['created_at'].replace('T', ' ')}")
         st.info(q["text"])
-        if st.button("🔍 에이전트 실행", type="primary", width="stretch"):
+        limited = mode == "claude" and ss.claude_runs >= MAX_CLAUDE_RUNS
+        if limited:
+            st.warning(f"이 세션의 Claude 실행 한도({MAX_CLAUDE_RUNS}회)에 도달했어요. 사이드바에서 오프라인 모드로 바꿔 계속 볼 수 있어요.")
+        if st.button("🔍 에이전트 실행", type="primary", width="stretch", disabled=limited):
+            if mode == "claude":
+                ss.claude_runs += 1
             with st.spinner("로그 조회 및 판단 중…"):
                 ss.results[qid] = process(qid, make_investigator(mode), store, inquiry=q)
                 ss.review_start[qid] = time.time()
@@ -256,12 +285,18 @@ def page_eval() -> None:
     if mode == "claude":
         st.warning("Claude API 모드는 30건 × 여러 번의 API 호출이 발생합니다.")
     saved = RUNTIME_DIR / f"eval_{mode}.json"
-    if st.button(f"▶ {mode} 모드로 평가 실행", type="primary"):
-        bar = st.progress(0.0)
-        res = evaluate.run(mode, on_progress=lambda i, n, row: bar.progress(i / n, f"{i}/{n} {row['inquiry_id']}"))
-        evaluate.save(res)
+    if ALLOW_EVAL:
+        if st.button(f"▶ {mode} 모드로 평가 실행", type="primary"):
+            bar = st.progress(0.0)
+            res = evaluate.run(mode, on_progress=lambda i, n, row: bar.progress(i / n, f"{i}/{n} {row['inquiry_id']}"))
+            evaluate.save(res)
+    else:
+        st.info("공개 데모에서는 평가 일괄 실행을 막아 두었어요. 아래는 저장소에 기록된 실제 실행 결과입니다.")
     if not saved.exists():
-        return
+        saved = RESULTS_DIR / SAVED_RESULTS[mode]
+        if not saved.exists():
+            return
+        st.caption(f"저장소 결과 파일: results/{saved.name}")
     res = json.loads(saved.read_text(encoding="utf-8"))
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("정확도", f"{res['accuracy']:.0%}")
