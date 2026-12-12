@@ -1,4 +1,28 @@
-# 포켓코로 아이템 분실·보상 요청 판단 에이전트
+<div align="center">
+
+# 🛡️ 포켓코로 보상 요청 판단 에이전트
+
+AI agent for item-loss & compensation inquiries — CS operations for **Pokecolo (ポケコロ)**
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat&logo=python&logoColor=white&labelColor=333)
+![Claude](https://img.shields.io/badge/Claude-Sonnet_5.5-D97757?style=flat&logo=anthropic&logoColor=white&labelColor=333)
+![Anthropic SDK](https://img.shields.io/badge/Anthropic_SDK-2.20.0-191919?style=flat&logo=anthropic&logoColor=white&labelColor=333)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.68.0-FF4B4B?style=flat&logo=streamlit&logoColor=white&labelColor=333)
+<br>
+![Pydantic](https://img.shields.io/badge/Pydantic-2.14.4-E92063?style=flat&logo=pydantic&logoColor=white&labelColor=333)
+![pandas](https://img.shields.io/badge/pandas-3.1.2-150458?style=flat&logo=pandas&logoColor=white&labelColor=333)
+![RAG](https://img.shields.io/badge/RAG-BM25-2E7D32?style=flat&labelColor=333)
+![Streamlit Cloud](https://img.shields.io/badge/Deploy-Streamlit_Cloud-FF4B4B?style=flat&logo=streamlit&logoColor=white&labelColor=333)
+
+<br>
+
+🔗 **[https://ensapia-pokecolo-agent.streamlit.app](https://ensapia-pokecolo-agent.streamlit.app/)**
+
+</div>
+
+---
 
 ENSAPIA AI 해커톤 (가천대학교 Enterprise AI Challenge) · 과제 02 「AI 에이전트로 서비스 운영 업무 개선하기」 · 개발 트랙
 
@@ -46,11 +70,11 @@ CS 운영자가 "아이템이 사라졌다", "결제했는데 못 받았다"는 
 | LLM | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | – | 로그 조사, 문의 해석, 답변 초안 작성 |
 | LLM SDK | Anthropic Python SDK (`anthropic`) | 2.20 | Messages API, Tool use, 서버 측 거부 대체 모델(fallbacks) |
 | 웹 UI | Streamlit | 1.68 | 운영자 화면 (문의 처리 / 처리 통계 / 평가셋) |
-| 데이터 검증 | Pydantic | v2 | 에이전트 출력 스키마 검증 |
-| 데이터 처리 | pandas | 2.x | 화면 표·통계 |
+| 데이터 검증 | Pydantic | 2.14 | 에이전트 출력 스키마 검증 |
+| 데이터 처리 | pandas | 3.1 | 화면 표·통계 |
 | 검색 (RAG) | BM25 + 한글 2-gram (직접 구현) | – | 정책 조항·과거 처리 사례 검색. 외부 임베딩 API 없이 동작 |
 | 데이터 | JSON (가상 운영 로그) | – | 결제·지급·아이템 이벤트·보유·보상 이력·접속 로그 |
-| 협업·배포 | Git, GitHub, Streamlit Community Cloud | – | 코드 저장소, 데모 배포 |
+| 협업·배포 | Git, GitHub, Streamlit Community Cloud | – | 코드 저장소, 데모 배포 ([링크](https://ensapia-pokecolo-agent.streamlit.app/)) |
 
 ### AI 엔지니어링 기법과 쓰인 곳
 
